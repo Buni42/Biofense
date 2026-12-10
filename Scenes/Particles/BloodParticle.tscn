@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Resources/Effects/Blood.png" id="1"]
+
+[sub_resource type="ParticleProcessMaterial" id="1"]
+emission_shape = 1
+emission_sphere_radius = 8.0
+spread = 125.0
+gravity = Vector3(0, 2000, 0)
+
+[node name="Blood" type="GPUParticles2D"]
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 64
+lifetime = 0.3
+one_shot = true
+speed_scale = 0.5
+explosiveness = 1.0
+randomness = 0.48
+process_material = SubResource("1")
+texture = ExtResource("1")

@@ -1,0 +1,20 @@
+[gd_scene format=4 uid="uid://b8xckpft774qt"]
+
+[ext_resource type="Material" path="res://Resources/Materials/water_pixel_mat.tres" id="1_diumh"]
+[ext_resource type="TileSet" uid="uid://bxr7juc03cetu" path="res://Resources/Tilesets/prototyping_64_32.tres" id="2_lflbh"]
+
+[node name="WaterDemo" type="Node2D" unique_id=1277964966]
+
+[node name="Water" type="Polygon2D" parent="." unique_id=1399158281]
+z_index = -1
+material = ExtResource("1_diumh")
+polygon = PackedVector2Array(32, 46, 192, 126, 32, 206, -128, 126)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=272811127]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAIAAAACAAAAAAAAAAMAAAADAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAABAAAAAAAAAAYAAAACAAAAAAABAAAAAAABAAAAAAABAAYAAAADAAAAAAACAAAAAAACAAAAAAACAAYAAAAAAAAAAAADAAAAAAADAAAAAAADAAYAAAABAAAAAAAEAAAAAAAAAAAAAAAEAAYAAAACAAAAAAAFAAAAAAABAAAAAAAFAAYAAAADAAAAAAAGAAAAAAACAAAAAAAGAAEAAAADAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAABAAAAAAAGAAQAAAACAAAAAAAGAAUAAAADAAAAAAAGAAYAAAAAAAAAAAA=")
+tile_set = ExtResource("2_lflbh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=205375841]
+visible = false
+position = Vector2(32, 112)
+zoom = Vector2(3, 3)

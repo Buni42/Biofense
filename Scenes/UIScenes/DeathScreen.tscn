@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/deathscreen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/UI/MainmenuButton_grey.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/UI/MainmenuButton.png" id="3"]
+[ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_32p.tres" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/UI/TowerButten.png" id="5"]
+[ext_resource type="Shader" path="res://Resources/scripts/Shaders/BGblur.gdshader" id="6"]
+[ext_resource type="Texture2D" path="res://Assets/UI/UIBGblur.png" id="7"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/UI_hover.mp3" id="8"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("6")
+shader_parameter/blur_amount = 3.6
+
+[sub_resource type="ShaderMaterial" id="2"]
+shader = ExtResource("6")
+shader_parameter/blur_amount = null
+
+[node name="deathscreen" type="Control"]
+process_mode = 3
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 1
+script = ExtResource("1")
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+button_hover_audio = ExtResource("8")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+material = SubResource("1")
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2584.0
+offset_top = -1079.0
+offset_right = 2958.0
+offset_bottom = 1378.0
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("7")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+self_modulate = Color(0.0235294, 0.0392157, 0.180392, 0.694118)
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3663.0
+offset_top = -1655.0
+offset_right = 4293.0
+offset_bottom = 2157.0
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("7")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+modulate = Color(0.0235294, 0.0392157, 0.180392, 0.694118)
+material = SubResource("2")
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1719.0
+offset_bottom = 1923.0
+texture = ExtResource("5")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(0, 64)
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer"]
+offset_left = 772.0
+offset_top = 424.0
+offset_right = 1147.0
+offset_bottom = 488.0
+custom_minimum_size = Vector2(375, 64)
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("3")
+texture_hover = ExtResource("2")
+expand = true
+
+[node name="mainmenubutton" type="Label" parent="VBoxContainer/TextureButton"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4")
+text = "main menu"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer"]
+offset_left = 772.0
+offset_top = 508.0
+offset_right = 1147.0
+offset_bottom = 572.0
+custom_minimum_size = Vector2(375, 64)
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("3")
+texture_hover = ExtResource("2")
+expand = true
+
+[node name="mainmenubutton" type="Label" parent="VBoxContainer/TextureButton2"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4")
+text = "main menu"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureButton3" type="TextureButton" parent="VBoxContainer"]
+offset_left = 772.0
+offset_top = 592.0
+offset_right = 1147.0
+offset_bottom = 656.0
+custom_minimum_size = Vector2(375, 64)
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("3")
+texture_hover = ExtResource("2")
+expand = true
+
+[node name="mainmenubutton" type="Label" parent="VBoxContainer/TextureButton3"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4")
+text = "main menu"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="mouse_entered" from="VBoxContainer/TextureButton" to="." method="_mouse_entered_button"]
+[connection signal="mouse_exited" from="VBoxContainer/TextureButton" to="." method="_mouse_exited_button"]
+[connection signal="mouse_entered" from="VBoxContainer/TextureButton2" to="." method="_mouse_entered_button"]
+[connection signal="mouse_exited" from="VBoxContainer/TextureButton2" to="." method="_mouse_exited_button"]
+[connection signal="mouse_entered" from="VBoxContainer/TextureButton3" to="." method="_mouse_entered_button"]
+[connection signal="mouse_exited" from="VBoxContainer/TextureButton3" to="." method="_mouse_exited_button"]

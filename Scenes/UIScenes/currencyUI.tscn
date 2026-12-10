@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/currencyUI.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="1"]
+bg_color = Color(0.694118, 0.25098, 0.25098, 1)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 4
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0, 0, 0, 0.745098)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+expand_margin_top = 6.0
+expand_margin_bottom = 6.0
+
+[node name="VBoxContainer" type="VBoxContainer"]
+anchor_left = 0.89
+anchor_top = 0.003
+anchor_right = 1.0
+anchor_bottom = 0.097
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1")
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_right = 422.0
+offset_bottom = 18.0
+theme_override_styles/fg = SubResource("1")
+theme_override_styles/bg = SubResource("2")
+step = 0.5
+value = 15.0

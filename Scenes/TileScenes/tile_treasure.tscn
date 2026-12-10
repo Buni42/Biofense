@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/TileScripts/tile_ufleyenGOT.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/Treasure.png" id="2"]
+
+[node name="tile_treasure" type="Sprite2D"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(342, 196)
+texture = ExtResource("2")
+vframes = 36
+script = ExtResource("1")
+show_sprites = true

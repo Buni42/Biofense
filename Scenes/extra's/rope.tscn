@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/extras/rope.gd" id="1"]
+[ext_resource type="Shader" path="res://Resources/scripts/Shaders/glow.gdshader" id="2"]
+
+[sub_resource type="Gradient" id="1"]
+offsets = PackedFloat32Array(0, 0.559055, 1)
+colors = PackedColorArray(0.470588, 0.0196078, 0.0196078, 1, 0.34902, 0, 0, 1, 0.45098, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="2"]
+gradient = SubResource("1")
+
+[sub_resource type="ShaderMaterial" id="3"]
+shader = ExtResource("2")
+shader_parameter/emission_teture = SubResource("2")
+shader_parameter/glow_color = Color(0.423529, 0.0313726, 0.0313726, 1)
+
+[node name="rope" type="Node2D"]
+script = ExtResource("1")
+ropeLength = 40.0
+
+[node name="Line2D" type="Line2D" parent="."]
+modulate = Color(1.8, 1.8, 1.8, 1)
+material = SubResource("3")
+position = Vector2(0, 0.561218)
+points = PackedVector2Array(5749.65, 296.247, 5589.65, 288.25)
+default_color = Color(0.733333, 0.156863, 0.156863, 1)

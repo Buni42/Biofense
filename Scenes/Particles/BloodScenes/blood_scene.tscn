@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Particles/BloodScenes/platform.tscn" id="4"]
+[ext_resource type="Script" path="res://Resources/scripts/ParticleScripts/BloodScripts/blood_scene.gd" id="5"]
+[ext_resource type="PackedScene" path="res://Scenes/Particles/BloodScenes/blood.tscn" id="7"]
+
+[node name="blood_scene" type="Node2D"]
+script = ExtResource("5")
+blood = ExtResource("7")
+
+[node name="platforms" type="Marker2D" parent="."]
+position = Vector2(17.3986, 44.3818)
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="platform" parent="platforms" instance=ExtResource("4")]
+position = Vector2(148.348, 443.125)
+
+[node name="platform2" parent="platforms" instance=ExtResource("4")]
+position = Vector2(276.555, 443.118)
+
+[node name="platform3" parent="platforms" instance=ExtResource("4")]
+position = Vector2(555.634, 301.717)
+
+[node name="platform4" parent="platforms" instance=ExtResource("4")]
+position = Vector2(556.341, 178.681)
+
+[node name="platform5" parent="platforms" instance=ExtResource("4")]
+position = Vector2(853.326, 480.615)
+
+[node name="platform6" parent="platforms" instance=ExtResource("4")]
+position = Vector2(115.755, 119.368)
+
+[node name="platform7" parent="platforms" instance=ExtResource("4")]
+position = Vector2(923.226, 229.964)
+
+[node name="platform8" parent="platforms" instance=ExtResource("4")]
+position = Vector2(284.622, 257.316)

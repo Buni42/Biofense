@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/stackedsprites/throne.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/TileScripts/tile_ufleyenGOT.gd" id="2"]
+
+[node name="Node2D" type="Sprite2D"]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1")
+vframes = 50
+script = ExtResource("2")
+show_sprites = true
+rotate_sprites = true
+sprite_rotation = 22

@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/grey_button02.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/MainTowerResized_icon.png" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/UIScenes/currencyUI.tscn" id="3"]
+[ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_24p.tres" id="4"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/infobar.gd" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/UI/outline_UI2.png" id="6"]
+
+[sub_resource type="Animation" id="1"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[node name="infobar" type="ColorRect"]
+self_modulate = Color(0, 0, 0, 0.294118)
+anchor_right = 1.0
+custom_minimum_size = Vector2(0, 100)
+script = ExtResource("5")
+__meta__ = {
+"_edit_use_anchors_": false
+}
+fade_time = 8
+
+[node name="BloodCurrency" parent="." instance=ExtResource("3")]
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 0.455399
+offset_top = -38.1989
+offset_right = 186.215
+offset_bottom = -11.1989
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+offset_right = 1920.0
+offset_bottom = 100.0
+size_flags_horizontal = 3
+theme_override_constants/separation = -3
+
+[node name="MainTowerIcon" type="TextureRect" parent="HBoxContainer/VBoxContainer"]
+visible = false
+offset_left = 928.0
+offset_right = 992.0
+offset_bottom = 87.0
+custom_minimum_size = Vector2(64, 87)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2")
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+offset_right = 1920.0
+offset_bottom = 36.0
+size_flags_horizontal = 5
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("4")
+text = "Main Tower Health"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="MainTowerHealth" type="TextureProgressBar" parent="HBoxContainer/VBoxContainer"]
+offset_top = 33.0
+offset_right = 400.0
+offset_bottom = 63.0
+custom_minimum_size = Vector2(400, 30)
+size_flags_horizontal = 2
+size_flags_vertical = 4
+max_value = 1000.0
+value = 1000.0
+texture_under = ExtResource("1")
+texture_progress = ExtResource("1")
+tint_under = Color(0.164706, 0.164706, 0.188235, 1)
+tint_progress = Color(0.152941, 0.690196, 0.0901961, 1)
+nine_patch_stretch = true
+
+[node name="outline_UI2" type="Sprite2D" parent="HBoxContainer/VBoxContainer/MainTowerHealth"]
+position = Vector2(200.255, 15.0173)
+scale = Vector2(0.667, 0.4)
+texture = ExtResource("6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/fade = SubResource("1")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="mouse_entered" from="." to="." method="_on_infobar_mouse_entered"]

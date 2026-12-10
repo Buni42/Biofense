@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/Inventory/TeslaCoil_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Towers/spritestacked/TESLACOIL.png" id="2"]
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="3"]
+
+[node name="TeslaCoil_item" type="Node2D"]
+z_index = 1
+script = ExtResource("1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 76.0
+offset_bottom = 76.0
+custom_minimum_size = Vector2(64, 64)
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(45, 45)
+scale = Vector2(2.5, 2.5)
+z_index = 45
+texture = ExtResource("2")
+vframes = 16
+script = ExtResource("3")
+
+[connection signal="mouse_entered" from="TextureRect" to="." method="_on_TextureRect_mouse_entered"]
+[connection signal="mouse_exited" from="TextureRect" to="." method="_on_TextureRect_mouse_exited"]

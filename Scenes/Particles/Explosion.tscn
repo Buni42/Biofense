@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Gradient" path="res://Resources/Gradients/Explosion_grad.tres" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/ParticleScripts/Explosion.gd" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="1"]
+
+[sub_resource type="GradientTexture2D" id="2"]
+gradient = ExtResource("1")
+
+[sub_resource type="Curve" id="3"]
+_limits = [-400.0, 400.0, 0.0, 1.0]
+_data = [Vector2(0, 400), 0.0, 199.091, 0, 0, Vector2(0.13325, -20.9091), -2061.18, -689.445, 0, 0, Vector2(1, -57.2727), 1168.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="4"]
+curve = SubResource("3")
+
+[sub_resource type="Curve" id="5"]
+_limits = [0.2, 2.5, 0.0, 1.0]
+_data = [Vector2(0.00373599, 2.48682), 0.0, 0.0, 0, 0, Vector2(1, 0.738409), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="6"]
+curve = SubResource("5")
+
+[sub_resource type="ParticleProcessMaterial" id="7"]
+emission_shape = 1
+emission_sphere_radius = 2.0
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+linear_accel_curve = SubResource("4")
+scale_min = 0.0
+scale_max = 0.0
+scale_curve = SubResource("6")
+color_ramp = SubResource("2")
+
+[sub_resource type="CanvasItemMaterial" id="8"]
+
+[sub_resource type="GradientTexture2D" id="9"]
+gradient = ExtResource("1")
+
+[sub_resource type="Curve" id="10"]
+_limits = [0.0, 300.0, 0.0, 1.0]
+_data = [Vector2(0.00124533, 291.477), 0.0, 9999.0, 0, 0, Vector2(0.0460772, 10.5682), -66795.1, -11.0787, 0, 1, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="11"]
+curve = SubResource("10")
+
+[sub_resource type="Curve" id="12"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0.00249066, 2.37273), 0.0, 0.0, 0, 0, Vector2(1, 1.06364), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="13"]
+curve = SubResource("12")
+
+[sub_resource type="ParticleProcessMaterial" id="14"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector3(0, 140, 0)
+linear_accel_curve = SubResource("11")
+scale_min = 0.0
+scale_max = 0.0
+scale_curve = SubResource("13")
+color_ramp = SubResource("9")
+
+[sub_resource type="Gradient" id="15"]
+offsets = PackedFloat32Array(0.153846, 1)
+colors = PackedColorArray(0.176471, 0.176471, 0.176471, 0.843137, 0.270588, 0.254902, 0.254902, 0.164706)
+
+[sub_resource type="GradientTexture2D" id="16"]
+gradient = SubResource("15")
+
+[sub_resource type="Curve" id="17"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0.00124533, 192.273), 0.0, 6474.78, 0, 0, Vector2(0.0660025, -69.5454), -44676.1, -23.3912, 0, 1, Vector2(0.998755, -91.3636), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="18"]
+curve = SubResource("17")
+
+[sub_resource type="Curve" id="19"]
+_limits = [0.99, 5.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.998755, 5), 4.00499, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="20"]
+curve = SubResource("19")
+
+[sub_resource type="ParticleProcessMaterial" id="21"]
+emission_shape = 1
+emission_sphere_radius = 2.0
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+linear_accel_curve = SubResource("18")
+scale_min = 0.0
+scale_max = 0.0
+scale_curve = SubResource("20")
+color_ramp = SubResource("16")
+
+[node name="Explosion" type="Node2D"]
+scale = Vector2(1.2, 0.7639)
+script = ExtResource("2")
+
+[node name="MainExplosion" type="GPUParticles2D" parent="."]
+material = SubResource("1")
+scale = Vector2(1.03333, 1.10473)
+emitting = false
+amount = 200
+lifetime = 0.5
+one_shot = true
+speed_scale = 0.8
+explosiveness = 0.5
+process_material = SubResource("7")
+
+[node name="Shards" type="GPUParticles2D" parent="MainExplosion"]
+material = SubResource("8")
+emitting = false
+amount = 10
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("14")
+
+[node name="Smoke" type="GPUParticles2D" parent="MainExplosion"]
+show_behind_parent = true
+emitting = false
+amount = 500
+lifetime = 0.8
+one_shot = true
+speed_scale = 0.75
+explosiveness = 0.8
+process_material = SubResource("21")
+
+[node name="Smoke2" type="GPUParticles2D" parent="MainExplosion"]
+self_modulate = Color(1, 1, 1, 0.203922)
+show_behind_parent = true
+z_index = 1
+emitting = false
+amount = 500
+lifetime = 1.3
+one_shot = true
+speed_scale = 0.75
+explosiveness = 0.8
+process_material = SubResource("21")

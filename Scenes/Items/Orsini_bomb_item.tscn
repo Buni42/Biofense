@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Enemies/hypoc_mid_rev_red.png" id="2"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/Inventory/OrsiniBombItem.gd" id="3"]
+
+[node name="Orsini_bomb_item" type="Node2D"]
+position = Vector2(1.06067, 22.6274)
+script = ExtResource("3")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -9.0
+offset_top = -19.0
+offset_right = 156.0
+offset_bottom = 143.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(75, 70)
+scale = Vector2(2, 2)
+z_index = 70
+texture = ExtResource("2")
+vframes = 32
+script = ExtResource("1")
+
+[connection signal="mouse_entered" from="TextureRect" to="." method="_on_TextureRect_mouse_entered"]
+[connection signal="mouse_exited" from="TextureRect" to="." method="_on_TextureRect_mouse_exited"]

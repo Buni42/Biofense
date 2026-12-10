@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Resources/Effects/Blood.png" id="1"]
+
+[sub_resource type="ParticleProcessMaterial" id="3"]
+lifetime_randomness = 0.08
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+gravity = Vector3(0, 0, 0)
+color = Color(0.403922, 0.403922, 0.403922, 0.239216)
+
+[node name="TankDust" type="GPUParticles2D"]
+modulate = Color(0.517647, 0.517647, 0.517647, 1)
+self_modulate = Color(0.513726, 0.513726, 0.513726, 1)
+amount = 40
+lifetime = 0.4
+process_material = SubResource("3")
+texture = ExtResource("1")

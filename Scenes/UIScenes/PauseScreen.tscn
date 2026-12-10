@@ -1,0 +1,166 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/MainmenuButton_grey.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/PauseScreen.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/UI/MainmenuButton.png" id="3"]
+[ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_32p.tres" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/UI/UIBGblur.png" id="5"]
+[ext_resource type="Shader" path="res://Resources/scripts/Shaders/BGblur.gdshader" id="6"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/UI_hover.mp3" id="7"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("6")
+shader_parameter/blur_amount = 3.6
+
+[node name="PauseScreen" type="Control"]
+process_mode = 3
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+script = ExtResource("2")
+__meta__ = {
+"_edit_use_anchors_": false
+}
+button_hover_audio = ExtResource("7")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+material = SubResource("1")
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4938.0
+offset_top = -2299.0
+offset_right = 6579.0
+offset_bottom = 3366.0
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("5")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+self_modulate = Color(0.0235294, 0.0392157, 0.180392, 0.568627)
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4047.0
+offset_top = -2560.0
+offset_right = 5112.0
+offset_bottom = 3435.0
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("5")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="HBoxContainer" type="VBoxContainer" parent="."]
+process_mode = 3
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -110.0
+offset_right = 225.0
+offset_bottom = 110.0
+theme_override_constants/separation = 35
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="continue" type="TextureButton" parent="HBoxContainer"]
+process_mode = 3
+offset_right = 450.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(450, 50)
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture_normal = ExtResource("3")
+texture_pressed = ExtResource("1")
+texture_hover = ExtResource("1")
+expand = true
+
+[node name="Label" type="Label" parent="HBoxContainer/continue"]
+process_mode = 3
+modulate = Color(0, 0, 0, 1)
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/font = ExtResource("4")
+text = "continue"
+align = 1
+valign = 1
+uppercase = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="options" type="TextureButton" parent="HBoxContainer"]
+process_mode = 3
+offset_top = 85.0
+offset_right = 450.0
+offset_bottom = 135.0
+custom_minimum_size = Vector2(450, 50)
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture_normal = ExtResource("3")
+texture_pressed = ExtResource("1")
+texture_hover = ExtResource("1")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="HBoxContainer/options"]
+process_mode = 3
+modulate = Color(0, 0, 0, 1)
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/font = ExtResource("4")
+text = "options"
+align = 1
+valign = 1
+uppercase = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="exit" type="TextureButton" parent="HBoxContainer"]
+process_mode = 3
+offset_top = 170.0
+offset_right = 450.0
+offset_bottom = 220.0
+custom_minimum_size = Vector2(450, 50)
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture_normal = ExtResource("3")
+texture_pressed = ExtResource("1")
+texture_hover = ExtResource("1")
+expand = true
+
+[node name="Label" type="Label" parent="HBoxContainer/exit"]
+process_mode = 3
+modulate = Color(0, 0, 0, 1)
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/font = ExtResource("4")
+text = "exit"
+align = 1
+valign = 1
+uppercase = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="mouse_entered" from="HBoxContainer/continue" to="." method="_mouse_entered_button"]
+[connection signal="mouse_exited" from="HBoxContainer/continue" to="." method="_mouse_exited_button"]
+[connection signal="pressed" from="HBoxContainer/continue" to="." method="_on_continue_pressed"]
+[connection signal="mouse_entered" from="HBoxContainer/options" to="." method="_mouse_entered_button"]
+[connection signal="mouse_exited" from="HBoxContainer/options" to="." method="_mouse_exited_button"]
+[connection signal="pressed" from="HBoxContainer/options" to="." method="_on_options_pressed"]
+[connection signal="mouse_entered" from="HBoxContainer/exit" to="." method="_mouse_entered_button"]
+[connection signal="mouse_exited" from="HBoxContainer/exit" to="." method="_mouse_exited_button"]
+[connection signal="pressed" from="HBoxContainer/exit" to="." method="_on_exit_pressed"]

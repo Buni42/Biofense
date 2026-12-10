@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/BodyScripts/VehicleScripts/QUAdrupedTANK.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Vehicles/QuadrupedTank-V2.png" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Particles/TankDust.tscn" id="4"]
+
+[node name="car" type="CharacterBody2D"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(2, 0)
+z_index = 357
+script = ExtResource("2")
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="TankDust" parent="." instance=ExtResource("4")]
+visible = false
+scale = Vector2(4, 4)
+draw_order = 1
+
+[node name="Tank" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("3")
+vframes = 56
+script = ExtResource("1")
+ground_squash = 0.5
+
+[node name="GroundCollision" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(60, 0, 55.4, 11.5, 42.4, 21.2, 23, 27.7, 0, 30, -23, 27.7, -42.4, 21.2, -55.4, 11.5, -60, 0, -55.4, -11.5, -42.4, -21.2, -23, -27.7, -0, -30, 23, -27.7, 42.4, -21.2, 55.4, -11.5)
+
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -36.3103)
+ignore_rotation = false
+zoom = Vector2(0.667, 0.667)
+__meta__ = {
+"_edit_lock_": true
+}

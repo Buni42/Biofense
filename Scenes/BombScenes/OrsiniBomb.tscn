@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/TowerScripts/orsini_bomb.gd" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Enemies/hypoc_mid_rev_red.png" id="3"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 12.5275
+
+[node name="OrsiniBomb" type="Node2D"]
+
+[node name="TheBody" type="CharacterBody2D" parent="."]
+script = ExtResource("1")
+speed = 1000
+
+[node name="OrsiniBombSlices" type="Sprite2D" parent="TheBody"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(0.625427, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3")
+vframes = 32
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TheBody"]
+position = Vector2(0.749146, -10.8627)
+scale = Vector2(2.39808, 2.60281)
+shape = SubResource("1")

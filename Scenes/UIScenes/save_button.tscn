@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/UI-Pack-0.0.1/button0.png" id="1"]
+[ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_48p.tres" id="2"]
+
+[node name="Control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SaveButton" type="TextureButton" parent="."]
+self_modulate = Color(0.345098, 0.929412, 0.819608, 1)
+offset_right = 200.0
+offset_bottom = 75.0
+texture_normal = ExtResource("1")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="SaveButton"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/font = ExtResource("2")
+text = "save"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}

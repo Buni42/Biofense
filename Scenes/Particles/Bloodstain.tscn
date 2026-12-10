@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Resources/Effects/Blood.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/ParticleScripts/Bloodstain.gd" id="2"]
+
+[node name="Blood" type="CPUParticles2D"]
+emitting = false
+amount = 100
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+randomness = 0.87
+texture = ExtResource("1")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity = 291.0
+initial_velocity_random = 1.0
+scale_amount_random = 0.41
+script = ExtResource("2")
+
+[node name="Timer" type="Timer" parent="."]
+process_mode = 3
+process_mode = 0
+wait_time = 0.15
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]

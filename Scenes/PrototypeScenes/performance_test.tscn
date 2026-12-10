@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/VehicleScenes/PlanetVehicle-1.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/UIScenes/DebugInterface.tscn" id="2"]
+[ext_resource type="Script" path="res://Resources/scripts/Tests_or_Debug/followpath.gd" id="3"]
+
+[sub_resource type="Curve2D" id="1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 41.6625, 132.044, 0, 0, 0, 0, 19.7812, -156.57, 0, 0, 0, 0, 251.611, -374.196, 0, 0, 0, 0, -39.8137, -441.015, 0, 0, 0, 0, 41.6625, 132.044)
+}
+point_count = 5
+
+[node name="Sprite2D" type="Node2D"]
+position = Vector2(468.283, 281.817)
+rotation = 1.5812
+
+[node name="Path2D" type="Path2D" parent="."]
+position = Vector2(0.65036, -118.941)
+curve = SubResource("1")
+script = ExtResource("3")
+speed = 150
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+position = Vector2(41.6625, 132.044)
+rotation = -0.042694
+rotate = false
+
+[node name="car" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(904.501, -356.435)
+rotation = -1.5281
+
+[node name="car2" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(97.2093, -390.067)
+rotation = -1.5281
+
+[node name="car3" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1893.41, -332.047)
+rotation = -1.5281
+
+[node name="car4" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1685.13, -316.11)
+rotation = -1.5281
+
+[node name="car5" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1488.79, -318.674)
+rotation = -1.5281
+
+[node name="car6" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(304.144, -364.495)
+rotation = -1.5281
+
+[node name="car7" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(492.942, -362.174)
+rotation = -1.5281
+
+[node name="car8" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1302.25, -336.032)
+rotation = -1.5281
+
+[node name="car9" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1106.91, -338.565)
+rotation = -1.5281
+
+[node name="car10" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(700.486, -355.47)
+rotation = -1.5281
+
+[node name="car11" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(945.836, -809.182)
+rotation = -1.5281
+
+[node name="car12" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(138.545, -842.814)
+rotation = -1.5281
+
+[node name="car13" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1934.74, -784.794)
+rotation = -1.5281
+
+[node name="car14" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1726.47, -768.857)
+rotation = -1.5281
+
+[node name="car15" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1530.12, -771.422)
+rotation = -1.5281
+
+[node name="car16" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(345.479, -817.242)
+rotation = -1.5281
+
+[node name="car17" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(534.278, -814.921)
+rotation = -1.5281
+
+[node name="car18" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1343.59, -788.779)
+rotation = -1.5281
+
+[node name="car19" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(1148.24, -791.312)
+rotation = -1.5281
+
+[node name="car20" parent="Path2D/PathFollow2D" instance=ExtResource("1")]
+position = Vector2(741.822, -808.218)
+rotation = -1.5281
+
+[node name="CanvasLayer" parent="." instance=ExtResource("2")]

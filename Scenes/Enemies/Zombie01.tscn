@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/BodyScripts/EnemyScripts/Zombie01.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Enemies/zombie_zed1.png" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Particles/BloodParticle.tscn" id="4"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(22.8354, 16.36372)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(25.263, 116.197)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2")
+
+[node name="Zeds-0-Zed_1" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3")
+vframes = 64
+script = ExtResource("1")
+rotate_sprites = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.55, 0.614)
+shape = SubResource("1")
+
+[node name="bullet_entered" type="Area2D" parent="."]
+visible = false
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bullet_entered"]
+position = Vector2(-0.236977, -30.0714)
+scale = Vector2(0.55, 0.614)
+shape = SubResource("2")
+
+[node name="particles" type="Node2D" parent="."]
+position = Vector2(-0.749146, -36.3048)
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Blood" parent="particles" instance=ExtResource("4")]
+speed_scale = 1.0
+
+[node name="navigPath" type="Line2D" parent="."]
+
+[connection signal="body_entered" from="bullet_entered" to="." method="_on_bullet_entered"]

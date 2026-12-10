@@ -1,0 +1,354 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/UI-Pack-0.0.1/container2.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/Inventory/Slot.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Towers/spritestacked/turret1.png" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Items/TeslaCoil_item.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/UI/UI-Pack-0.0.1/Inventory_slot.png" id="5"]
+[ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_48p.tres" id="6"]
+[ext_resource type="Texture2D" path="res://Assets/UI/UI-Pack-0.0.1/Inventory_slot_full.png" id="7"]
+[ext_resource type="Script" path="res://Scenes/UIScenes/Inventory/Inventory.gd" id="8"]
+[ext_resource type="PackedScene" path="res://Scenes/Items/Orsini_bomb_item.tscn" id="9"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/Inventory/TurretTower_item.gd" id="10"]
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="11"]
+
+[sub_resource type="StyleBoxTexture" id="1"]
+texture = ExtResource("5")
+region_rect = Rect2(0, 0, 64, 64)
+
+[sub_resource type="PackedScene" id="2"]
+_bundled = {
+"conn_count": 2,
+"conns": PackedInt32Array(1, 0, 21, 20, 2, 0, 0, 1, 0, 23, 22, 2, 0, 0),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("Turret_one_item", "z_index", "script", "Node2D", "TextureRect", "anchor_right", "anchor_bottom", "offset_left", "offset_top", "offset_right", "offset_bottom", "custom_minimum_size", "expand", "__meta__", "Sprite2D", "self_modulate", "position", "scale", "texture", "vframes", "_on_TextureRect_mouse_entered", "mouse_entered", "_on_TextureRect_mouse_exited", "mouse_exited"),
+"node_count": 3,
+"node_ids": PackedInt32Array(),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 3, 0, -1, 2, 1, 0, 2, 1, 0, 0, 0, 4, 4, -1, 9, 5, 2, 6, 2, 7, 3, 8, 3, 9, 4, 10, 4, 11, 5, 12, 6, 13, 7, 0, 0, 0, 14, 14, -1, 7, 15, 8, 16, 9, 17, 10, 1, 11, 18, 12, 19, 13, 2, 14, 0),
+"variants": [1, ExtResource("10"), 1.0, 12.0, 76.0, Vector2(64, 64), true, {
+"_edit_use_anchors_": false
+}, Color(1, 1, 1, 0), Vector2(43.4313, 50.5585), Vector2(2.5, 2.5), 50, ExtResource("3"), 16, ExtResource("11")],
+"version": 3
+}
+
+[node name="Inventory" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+script = ExtResource("8")
+__meta__ = {
+"_edit_use_anchors_": false,
+"_edit_vertical_guides_": [-58.077]
+}
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_top = -360.0
+offset_right = 540.0
+offset_bottom = 360.0
+texture = ExtResource("1")
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="TextureRect"]
+anchor_right = 1.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("6")
+text = "selection"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="inventory_slots_towers" type="GridContainer" parent="TextureRect"]
+anchor_left = 0.687
+anchor_top = 0.103
+anchor_right = 0.939
+anchor_bottom = 0.887
+offset_left = -206.96
+offset_top = 28.84
+offset_right = 161.88
+offset_bottom = -0.640015
+theme_override_constants/v_separation = 50
+theme_override_constants/h_separation = 50
+columns = 4
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Slot" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_right = 88.0
+offset_bottom = 88.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot2" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 138.0
+offset_right = 226.0
+offset_bottom = 88.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot3" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 276.0
+offset_right = 364.0
+offset_bottom = 88.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot4" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 414.0
+offset_right = 502.0
+offset_bottom = 88.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot5" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_top = 138.0
+offset_right = 88.0
+offset_bottom = 226.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot6" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 138.0
+offset_top = 138.0
+offset_right = 226.0
+offset_bottom = 226.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot7" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 276.0
+offset_top = 138.0
+offset_right = 364.0
+offset_bottom = 226.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot8" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 414.0
+offset_top = 138.0
+offset_right = 502.0
+offset_bottom = 226.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot9" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_top = 276.0
+offset_right = 88.0
+offset_bottom = 364.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot10" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 138.0
+offset_top = 276.0
+offset_right = 226.0
+offset_bottom = 364.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot11" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 276.0
+offset_top = 276.0
+offset_right = 364.0
+offset_bottom = 364.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot12" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 414.0
+offset_top = 276.0
+offset_right = 502.0
+offset_bottom = 364.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot13" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_top = 414.0
+offset_right = 88.0
+offset_bottom = 502.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot14" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 138.0
+offset_top = 414.0
+offset_right = 226.0
+offset_bottom = 502.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot15" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 276.0
+offset_top = 414.0
+offset_right = 364.0
+offset_bottom = 502.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = SubResource("2")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot16" type="Panel" parent="TextureRect/inventory_slots_towers"]
+offset_left = 414.0
+offset_top = 414.0
+offset_right = 502.0
+offset_bottom = 502.0
+custom_minimum_size = Vector2(88, 88)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("4")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="inventory_slots_bombs" type="GridContainer" parent="TextureRect"]
+anchor_left = 0.687
+anchor_top = 0.103
+anchor_right = 0.939
+anchor_bottom = 0.887
+offset_left = -638.536
+offset_top = 29.8434
+offset_right = -576.696
+offset_bottom = -8.6366
+theme_override_constants/v_separation = 50
+theme_override_constants/h_separation = 50
+columns = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Slot" type="Panel" parent="TextureRect/inventory_slots_bombs"]
+offset_right = 142.0
+offset_bottom = 142.0
+custom_minimum_size = Vector2(142, 142)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("9")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot2" type="Panel" parent="TextureRect/inventory_slots_bombs"]
+offset_left = 192.0
+offset_right = 334.0
+offset_bottom = 142.0
+custom_minimum_size = Vector2(142, 142)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("9")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot3" type="Panel" parent="TextureRect/inventory_slots_bombs"]
+offset_top = 192.0
+offset_right = 142.0
+offset_bottom = 334.0
+custom_minimum_size = Vector2(142, 142)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("9")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot4" type="Panel" parent="TextureRect/inventory_slots_bombs"]
+offset_left = 192.0
+offset_top = 192.0
+offset_right = 334.0
+offset_bottom = 334.0
+custom_minimum_size = Vector2(142, 142)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("9")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot5" type="Panel" parent="TextureRect/inventory_slots_bombs"]
+offset_top = 384.0
+offset_right = 142.0
+offset_bottom = 526.0
+custom_minimum_size = Vector2(142, 142)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("9")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")
+
+[node name="Slot6" type="Panel" parent="TextureRect/inventory_slots_bombs"]
+offset_left = 192.0
+offset_top = 384.0
+offset_right = 334.0
+offset_bottom = 526.0
+custom_minimum_size = Vector2(142, 142)
+theme_override_styles/panel = SubResource("1")
+script = ExtResource("2")
+Item = ExtResource("9")
+default_texture = ExtResource("5")
+empty_texture = ExtResource("7")

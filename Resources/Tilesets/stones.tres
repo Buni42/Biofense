@@ -1,0 +1,186 @@
+[gd_resource type="TileSet" format=3 uid="uid://86k4goiyi6tn"]
+
+[ext_resource type="Texture2D" uid="uid://c2k1eoyvfqsoy" path="res://Assets/Enverinonment/isometric/stone_mid.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cn4rdgo5jn6vg" path="res://Assets/Enverinonment/isometric/stone_mid2.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b7pjhevlhv4po" path="res://Assets/Enverinonment/isometric/stone_big.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://c0oyd2chftl50" path="res://Assets/Enverinonment/isometric/stone_small.png" id="4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tp278"]
+texture = ExtResource("3")
+margins = Vector2i(5, 5)
+texture_region_size = Vector2i(768, 900)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-256, -386)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/texture_origin = Vector2i(-256, -386)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/texture_origin = Vector2i(-256, -386)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/texture_origin = Vector2i(-256, -386)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/texture_origin = Vector2i(-256, -386)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/texture_origin = Vector2i(-256, -386)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/texture_origin = Vector2i(-256, -386)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/texture_origin = Vector2i(-256, -386)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bua87"]
+texture = ExtResource("1")
+margins = Vector2i(5, 5)
+texture_region_size = Vector2i(384, 448)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-64, -160)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/texture_origin = Vector2i(-64, -160)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/texture_origin = Vector2i(-64, -160)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/texture_origin = Vector2i(-64, -160)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/texture_origin = Vector2i(-64, -160)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/texture_origin = Vector2i(-64, -160)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/texture_origin = Vector2i(-64, -160)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/texture_origin = Vector2i(-64, -160)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ccn3t"]
+texture = ExtResource("2")
+margins = Vector2i(5, 5)
+texture_region_size = Vector2i(384, 448)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-64, -160)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/texture_origin = Vector2i(-64, -160)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/texture_origin = Vector2i(-64, -160)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/texture_origin = Vector2i(-64, -160)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/texture_origin = Vector2i(-64, -160)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/texture_origin = Vector2i(-64, -160)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/texture_origin = Vector2i(-64, -160)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/texture_origin = Vector2i(-64, -160)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_drfl2"]
+texture = ExtResource("4")
+margins = Vector2i(197, 5)
+texture_region_size = Vector2i(192, 224)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, -48)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/texture_origin = Vector2i(32, -48)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/texture_origin = Vector2i(32, -48)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/texture_origin = Vector2i(32, -48)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/texture_origin = Vector2i(32, -48)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/texture_origin = Vector2i(32, -48)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/texture_origin = Vector2i(32, -48)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/texture_origin = Vector2i(32, -48)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bk7dt"]
+texture = ExtResource("4")
+margins = Vector2i(5, 5)
+texture_region_size = Vector2i(192, 224)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, -48)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/texture_origin = Vector2i(32, -48)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/texture_origin = Vector2i(32, -48)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/texture_origin = Vector2i(32, -48)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/texture_origin = Vector2i(32, -48)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/texture_origin = Vector2i(32, -48)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/texture_origin = Vector2i(32, -48)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/texture_origin = Vector2i(32, -48)
+
+[resource]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(256, 128)
+sources/0 = SubResource("TileSetAtlasSource_tp278")
+sources/1 = SubResource("TileSetAtlasSource_bua87")
+sources/2 = SubResource("TileSetAtlasSource_ccn3t")
+sources/3 = SubResource("TileSetAtlasSource_drfl2")
+sources/4 = SubResource("TileSetAtlasSource_bk7dt")

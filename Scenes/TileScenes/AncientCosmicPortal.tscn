@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/stackedsprites/AncientCosmicPortal.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/TileScripts/AncientCosmicPortal.gd" id="2"]
+
+[node name="AncientCosmicPortal" type="Sprite2D"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(334.677, 301.041)
+rotation = 0.0256531
+scale = Vector2(5, 5)
+texture = ExtResource("1")
+vframes = 41
+script = ExtResource("2")
+show_sprites = true
+rotate_sprites = true

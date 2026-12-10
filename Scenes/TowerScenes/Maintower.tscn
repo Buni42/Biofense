@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://5tpeh6xpjyuv"]
+
+[ext_resource type="Script" uid="uid://b0y4cqtv3vx1g" path="res://Resources/scripts/TowerScripts/Maintower.gd" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/ShaderScenes/shockwave.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Particles/Explosion.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/UIScenes/DeathScreen.tscn" id="5"]
+[ext_resource type="Animation" path="res://Resources/Animations/TowerScenesexplosion.tres" id="6"]
+[ext_resource type="Script" uid="uid://cj47trur15ljw" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="stack_script"]
+[ext_resource type="Resource" uid="uid://i3xa01di1c74" path="res://Assets/Voxels/main_tower.vox" id="vox_model"]
+
+[sub_resource type="Animation" id="2"]
+resource_name = "shockwave"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/force")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:material:shader_parameter/size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kl1k5"]
+_data = {
+&"TowerScenesexplosion": ExtResource("6"),
+&"explosion": ExtResource("6"),
+&"shockwave": SubResource("2")
+}
+
+[node name="Maintower" type="StaticBody2D" unique_id=877728940 groups=["maintower"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2")
+
+[node name="Model" type="Sprite2D" parent="." unique_id=818896525]
+z_index = 1
+position = Vector2(0, 45)
+scale = Vector2(4, 4)
+script = ExtResource("stack_script")
+stack = ExtResource("vox_model")
+rotate_sprites = true
+stack_rotation = 15.367798596735458
+ground_squash = 0.5
+auto_z_index = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=8608137]
+scale = Vector2(0.5, 0.5)
+polygon = PackedVector2Array(-15.6581, -83.493, -99.753, -40.7781, -103.09, 101.382, -13.6559, 141.427, 85.7897, 100.715, 76.4458, 88.7013, 75.7784, -40.7781)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=228158099]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1538123468]
+position = Vector2(-641.604, -183.315)
+polygon = PackedVector2Array(584.856, 237.097, 556.266, 264.847, 637.833, 304.369, 716.877, 270.733, 684.082, 236.257, 720.24, 269.052, 724.445, 169.826, 682.4, 163.939, 639.514, 141.235, 590.742, 163.939, 553.743, 179.076, 554.584, 265.688)
+
+[node name="Timer" type="Timer" parent="." unique_id=1252184811]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2063881681]
+
+[node name="shockwave" parent="CanvasLayer" unique_id=603429327 instance=ExtResource("3")]
+anchors_preset = 15
+
+[node name="AnimationPlayer" parent="CanvasLayer/shockwave" index="0"]
+libraries/ = SubResource("AnimationLibrary_kl1k5")
+
+[node name="deathscreen" parent="CanvasLayer" unique_id=474890581 instance=ExtResource("5")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 8
+
+[node name="Explosion" parent="." unique_id=2043026035 instance=ExtResource("4")]
+scale = Vector2(6, 4.5)
+
+[node name="Smoke" parent="Explosion/MainExplosion" index="1"]
+speed_scale = 1.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_Area2D_body_exited"]
+[connection signal="animation_finished" from="CanvasLayer/shockwave/AnimationPlayer" to="CanvasLayer/deathscreen" method="_on_AnimationPlayer_animation_finished"]
+
+[editable path="CanvasLayer/shockwave"]
+[editable path="Explosion"]

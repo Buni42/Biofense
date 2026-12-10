@@ -1,0 +1,16 @@
+[gd_resource type="Environment" format=3]
+
+[sub_resource type="Sky" id="1"]
+
+[resource]
+background_mode = 4
+sky = SubResource("1")
+glow_enabled = true
+glow_intensity = 1.25
+glow_strength = 0.69
+glow_blend_mode = 0
+glow_hdr_threshold = 0.9
+adjustment_enabled = true
+adjustment_brightness = 0.78
+adjustment_contrast = 1.27
+adjustment_saturation = 0.88

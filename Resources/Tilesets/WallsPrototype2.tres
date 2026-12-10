@@ -1,0 +1,143 @@
+[gd_resource type="TileSet" format=3 uid="uid://c6imtxgtgsl62"]
+
+[ext_resource type="Texture2D" uid="uid://bunegfeoco6do" path="res://prototype-assets/Isometric/block_N.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dieavltb46csf" path="res://prototype-assets/Isometric/block_E.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b2kohsvqp1o3c" path="res://prototype-assets/Isometric/block_S.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bh804bhlpjw8k" path="res://prototype-assets/Isometric/block_W.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://baq8ilebccvvl" path="res://Assets/Enverinonment/isometric/swaying_grass.png" id="5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b0rbo"]
+texture = ExtResource("2")
+texture_region_size = Vector2i(256, 512)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8kpwk"]
+texture = ExtResource("1")
+texture_region_size = Vector2i(256, 512)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_metdj"]
+texture = ExtResource("3")
+texture_region_size = Vector2i(256, 512)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w47s5"]
+texture = ExtResource("4")
+texture_region_size = Vector2i(256, 512)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fu8p1"]
+texture = ExtResource("5")
+margins = Vector2i(3, 6)
+texture_region_size = Vector2i(68, 161)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+
+[resource]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(256, 128)
+sources/0 = SubResource("TileSetAtlasSource_b0rbo")
+sources/1 = SubResource("TileSetAtlasSource_8kpwk")
+sources/2 = SubResource("TileSetAtlasSource_metdj")
+sources/3 = SubResource("TileSetAtlasSource_w47s5")
+sources/4 = SubResource("TileSetAtlasSource_fu8p1")

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Curve" path="res://addons/DrunkBull.SuperLightning/assets/resource/line_basic_curve.tres" id="1"]
+[ext_resource type="Gradient" path="res://addons/DrunkBull.SuperLightning/assets/resource/line_basic_gradient.tres" id="2"]
+[ext_resource type="Texture2D" path="res://addons/DrunkBull.SuperLightning/assets/art/spark_05_rotated.png" id="3"]
+[ext_resource type="Script" path="res://addons/DrunkBull.SuperLightning/src/main/BasicLightningLine2d.gd" id="4"]
+
+[node name="BasicLightningLine2d" type="Line2D"]
+use_parent_material = true
+width = 100.0
+width_curve = ExtResource("1")
+gradient = ExtResource("2")
+texture = ExtResource("3")
+texture_mode = 2
+script = ExtResource("4")

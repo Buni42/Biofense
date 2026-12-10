@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://syd08s1pk5ix"]
+
+[ext_resource type="Script" uid="uid://cj47trur15ljw" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="stack_script"]
+[ext_resource type="Resource" uid="uid://bt11wp66flt6r" path="res://Assets/Voxels/tree_green.vox" id="tree_model"]
+
+[node name="tree_green" type="StaticBody2D" unique_id=1381875696]
+
+[node name="Model" type="Sprite2D" parent="." unique_id=1897341634]
+scale = Vector2(4, 4)
+script = ExtResource("stack_script")
+stack = ExtResource("tree_model")
+use_prerendered = true
+ground_squash = 0.5
+auto_z_index = false
+random_heading = true
+
+[node name="TrunkCollision" type="CollisionPolygon2D" parent="." unique_id=225904379]
+polygon = PackedVector2Array(0, -4.5, 9, 0, 0, 4.5, -9, 0)

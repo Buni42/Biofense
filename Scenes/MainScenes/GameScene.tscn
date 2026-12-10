@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/Space Background.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/UI/TowerButten.png" id="2"]
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/GameScene.gd" id="4"]
+[ext_resource type="Script" path="res://Resources/scripts/Input/GameplayInput.gd" id="gameplay_input"]
+[ext_resource type="Environment" path="res://default_env.tres" id="5"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/UI.gd" id="7"]
+[ext_resource type="PackedScene" path="res://Scenes/UIScenes/Inventory/Inventory.tscn" id="8"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/sfx/electric_shock.wav" id="9"]
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/game_save.gd" id="10"]
+[ext_resource type="PackedScene" path="res://Scenes/UIScenes/infobar.tscn" id="11"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/TowerManagementButton.gd" id="12"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/missile_tower_icon.png" id="missile_icon"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/turret_tower_icon.png" id="turret_icon"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/shotgun_tower_icon.png" id="shotgun_icon"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/tesla_tower_icon.png" id="tesla_icon"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/rail_tower_icon.png" id="rail_icon"]
+
+[node name="GameScene" type="Node2D"]
+script = ExtResource("4")
+GameSaveClass = ExtResource("10")
+
+[node name="levelContainer" type="Node2D" parent="."]
+
+[node name="BulletContainer" type="Node2D" parent="."]
+
+[node name="RopeContainer" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="GameplayInput" type="Node" parent="."]
+script = ExtResource("gameplay_input")
+
+[node name="UI" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+script = ExtResource("7")
+MainTowerHealthBarPath = NodePath("HUD/infobar/HBoxContainer/VBoxContainer/MainTowerHealth")
+
+[node name="HUD" type="Control" parent="UI"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TowerManagment" type="VBoxContainer" parent="UI/HUD"]
+anchor_bottom = 1.0
+offset_top = 216.0
+offset_right = 300.0
+offset_bottom = -164.0
+custom_minimum_size = Vector2(300, 700)
+theme_override_constants/separation = 20
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Turret_one" type="TextureButton" parent="UI/HUD/TowerManagment" groups=["build_buttons"]]
+offset_left = 118.0
+offset_right = 182.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(64, 64)
+size_flags_horizontal = 4
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
+expand = true
+script = ExtResource("12")
+selected_tower = "Turret_one"
+
+[node name="icon" type="TextureRect" parent="UI/HUD/TowerManagment/Turret_one"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(32, 64)
+texture = ExtResource("turret_icon")
+expand = true
+stretch_mode = 5
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TeslaCoil" type="TextureButton" parent="UI/HUD/TowerManagment" groups=["build_buttons"]]
+offset_left = 118.0
+offset_top = 84.0
+offset_right = 182.0
+offset_bottom = 148.0
+custom_minimum_size = Vector2(64, 64)
+size_flags_horizontal = 4
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
+expand = true
+script = ExtResource("12")
+selected_tower = "TeslaCoil"
+
+[node name="icon" type="TextureRect" parent="UI/HUD/TowerManagment/TeslaCoil"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(32, 32)
+texture = ExtResource("tesla_icon")
+expand = true
+stretch_mode = 5
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Shotgun" type="TextureButton" parent="UI/HUD/TowerManagment" groups=["build_buttons"]]
+offset_left = 118.0
+offset_top = 168.0
+offset_right = 182.0
+offset_bottom = 232.0
+custom_minimum_size = Vector2(64, 64)
+size_flags_horizontal = 4
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
+expand = true
+script = ExtResource("12")
+selected_tower = "Shotgun"
+
+[node name="icon" type="TextureRect" parent="UI/HUD/TowerManagment/Shotgun"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(32, 32)
+texture = ExtResource("shotgun_icon")
+expand = true
+stretch_mode = 5
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="MissileTower" type="TextureButton" parent="UI/HUD/TowerManagment" groups=["build_buttons"]]
+custom_minimum_size = Vector2(64, 64)
+size_flags_horizontal = 4
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
+expand = true
+script = ExtResource("12")
+selected_tower = "MissileTower"
+
+[node name="icon" type="TextureRect" parent="UI/HUD/TowerManagment/MissileTower"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(32, 32)
+texture = ExtResource("missile_icon")
+expand = true
+stretch_mode = 5
+
+[node name="RailTower" type="TextureButton" parent="UI/HUD/TowerManagment" groups=["build_buttons"]]
+custom_minimum_size = Vector2(64, 64)
+size_flags_horizontal = 4
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
+expand = true
+script = ExtResource("12")
+selected_tower = "RailTower"
+
+[node name="icon" type="TextureRect" parent="UI/HUD/TowerManagment/RailTower"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(32, 32)
+texture = ExtResource("rail_icon")
+expand = true
+stretch_mode = 5
+
+[node name="infobar" parent="UI/HUD" instance=ExtResource("11")]
+
+[node name="ProgressBar" parent="UI/HUD/infobar/BloodCurrency" index="0"]
+offset_top = 9.0
+offset_right = 185.0
+offset_bottom = 27.0
+
+[node name="Inventory" parent="UI/HUD" instance=ExtResource("8")]
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9")
+volume_db = -15.0
+
+[editable path="UI/HUD/infobar"]
+[editable path="UI/HUD/infobar/BloodCurrency"]

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Bombs/hypoc.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/Tests_or_Debug/Spritestack_animation.gd" id="2"]
+[ext_resource type="Animation" path="res://Resources/Animations/PrototypeSceneshypoc.tres" id="3"]
+
+[sub_resource type="Animation" id="1"]
+resource_name = "New Anim"
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0, 0, 0, 0)
+position = Vector2(1976.45, 825.485)
+scale = Vector2(10, 10)
+z_index = 825
+texture = ExtResource("1")
+vframes = 32
+script = ExtResource("2")
+rerender_sprites = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+"anims/New Anim" = SubResource("1")
+anims/hypoc = ExtResource("3")

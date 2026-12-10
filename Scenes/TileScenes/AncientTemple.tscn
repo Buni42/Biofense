@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/AncientTemple.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/TileScripts/AncientTemple.gd" id="2"]
+
+[node name="AncientTemple" type="Sprite2D"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(574.171, 462.209)
+scale = Vector2(10, 10)
+z_index = 462
+texture = ExtResource("1")
+vframes = 40
+script = ExtResource("2")
+show_sprites = true
+rotate_sprites = true

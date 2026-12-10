@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b0u2acrateej2"]
+
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="stack_script"]
+[ext_resource type="Resource" path="res://Assets/Voxels/tower_tesla.vox" id="vox_model"]
+
+[ext_resource type="Script" uid="uid://8qvaqc1j2pac" path="res://addons/DrunkBull.SuperLightning/src/main/SuperLightning.gd" id="1"]
+[ext_resource type="Script" uid="uid://dnhs6afn18w6f" path="res://Resources/scripts/TowerScripts/GameBoyTower.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dwtgworop38b6" path="res://Assets/UI/range_overlay.png" id="4"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 300.227
+
+[sub_resource type="CanvasItemMaterial" id="2"]
+blend_mode = 1
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=155562200]
+collision_layer = 16
+collision_mask = 2
+
+[node name="GameBoyTower" type="Node2D" parent="." unique_id=803990642]
+script = ExtResource("3")
+range_follows_facing = false
+
+[node name="select" type="ColorRect" parent="GameBoyTower" unique_id=1082432938]
+offset_left = -38.0
+offset_right = 40.0
+offset_bottom = 54.0
+color = Color(1, 1, 1, 0)
+
+[node name="Model" type="Sprite2D" parent="GameBoyTower"]
+scale = Vector2(3, 3)
+script = ExtResource("stack_script")
+stack = ExtResource("vox_model")
+ground_squash = 0.5
+
+[node name="tower_range" type="Sprite2D" parent="GameBoyTower" unique_id=648870379]
+z_index = -4096
+rotation = 0.523599
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4")
+
+[node name="EnemyDetectionArea" type="Area2D" parent="GameBoyTower/tower_range" unique_id=1614317479]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameBoyTower/tower_range/EnemyDetectionArea" unique_id=1676998636]
+shape = SubResource("1")
+
+[node name="BulletSpawn" type="Marker2D" parent="GameBoyTower" unique_id=873468308]
+
+[node name="Timer" type="Timer" parent="GameBoyTower" unique_id=412092571]
+
+[node name="PassPointsFlags" type="Node2D" parent="GameBoyTower" unique_id=1833871850]
+
+[node name="SuperLightning" type="Node2D" parent="GameBoyTower" unique_id=199695343]
+position = Vector2(0, -78)
+material = SubResource("2")
+script = ExtResource("1")
+LINE_POINTS_FULL_DISPLAY_TIME_PROPORTION = 0.999
+
+[node name="lightningTimer" type="Timer" parent="GameBoyTower/SuperLightning" unique_id=1095389061]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=181633813]
+polygon = PackedVector2Array(0.578629, 46.2162, 27.3358, 30.1619, -0.603264, 12.956, -28.5569, 28.3781)
+
+[connection signal="mouse_entered" from="GameBoyTower/select" to="GameBoyTower" method="_on_select_mouse_entered"]
+[connection signal="body_entered" from="GameBoyTower/tower_range/EnemyDetectionArea" to="GameBoyTower" method="_on_EnemyDetectionArea_body_entered"]
+[connection signal="body_exited" from="GameBoyTower/tower_range/EnemyDetectionArea" to="GameBoyTower" method="_on_EnemyDetectionArea_body_exited"]

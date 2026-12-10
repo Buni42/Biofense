@@ -1,0 +1,127 @@
+[gd_scene load_steps=14 format=2]
+
+[ext_resource path="res://Resources/Effects/light_01.png" type="Texture2D" id=1]
+[ext_resource path="res://Assets/Enemies/ghost-11-Ghost2.png" type="Texture2D" id=2]
+[ext_resource path="res://prototype-assets/Information.png" type="Texture2D" id=3]
+[ext_resource path="res://Assets/Enemies/ghost-11-Ghost.png" type="Texture2D" id=4]
+[ext_resource path="res://Resources/Effects/light_02.png" type="Texture2D" id=5]
+[ext_resource path="res://Scenes/TileScenes/tile_treasure.tscn" type="PackedScene" id=7]
+[ext_resource path="res://Scenes/TileScenes/tile_throne.tscn" type="PackedScene" id=8]
+[ext_resource path="res://Scenes/TileScenes/AncientCosmicPortal.tscn" type="PackedScene" id=9]
+[ext_resource path="res://Scenes/TileScenes/Ghost.tscn" type="PackedScene" id=10]
+[ext_resource path="res://Resources/scripts/animdeneme.gd" type="Script" id=11]
+[ext_resource path="res://Scenes/UIScenes/DebugInterface.tscn" type="PackedScene" id=12]
+
+[sub_resource type="OccluderPolygon2D" id=1]
+polygon = PackedVector2Array( -50.1917, -44.4399, 43.1068, -43.8027, 48.7937, 49.4317, -59.9254, 56.2242 )
+
+[sub_resource type="Animation" id=2]
+resource_name = "ghostAttack"
+length = 1.5
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Ghost:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PackedFloat32Array( 0, 1 ),
+"transitions": PackedFloat32Array( 1, 1 ),
+"update": 1,
+"values": [ ExtResource( 4 ), ExtResource( 2 ) ]
+}
+
+[node name="Node2D" type="Node2D"]
+__meta__ = {
+"_edit_horizontal_guides_": [ -125.849 ],
+"_edit_vertical_guides_": [  ]
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+modulate = Color( 0, 0, 0, 1 )
+position = Vector2( 1020.09, 580.934 )
+scale = Vector2( 4.08799, 2.55254 )
+texture = ExtResource( 3 )
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+visible = false
+position = Vector2( 1289.21, 626.419 )
+rotation = 1.90266
+occluder = SubResource( 1 )
+
+[node name="Throne" parent="." instance=ExtResource( 8 )]
+position = Vector2( 1245.73, 542.946 )
+z_index = 542
+rotate_sprites = false
+
+[node name="tile_treasure2" parent="." instance=ExtResource( 7 )]
+position = Vector2( 1288.27, 561.6 )
+z_index = 561
+
+[node name="portal2" type="Node" parent="."]
+
+[node name="AncientCosmicPortal" parent="portal2" instance=ExtResource( 9 )]
+position = Vector2( 1066.61, 650.043 )
+z_index = 650
+rotate_sprites = false
+
+[node name="PortalCoreLight" type="PointLight2D" parent="portal2"]
+visible = false
+position = Vector2( 1068.22, 629.08 )
+rotation = 0.0256531
+texture = ExtResource( 1 )
+texture_scale = 0.06
+color = Color( 0.133333, 0.407843, 0.0745098, 1 )
+energy = 3.57
+shadow_enabled = true
+
+[node name="PortalLight" type="PointLight2D" parent="portal2"]
+visible = false
+position = Vector2( 1069.01, 634.842 )
+texture = ExtResource( 5 )
+texture_scale = 0.26
+color = Color( 0.294118, 0.815686, 0.498039, 1 )
+energy = 2.18
+shadow_enabled = true
+
+[node name="portal1" type="Node" parent="."]
+
+[node name="AncientCosmicPortal2" parent="portal1" instance=ExtResource( 9 )]
+position = Vector2( 1212.78, 638.645 )
+scale = Vector2( 2, 2 )
+z_index = 638
+rotate_sprites = false
+
+[node name="PortalCoreLight2" type="PointLight2D" parent="portal1"]
+visible = false
+position = Vector2( 1214.38, 588.531 )
+rotation = 0.0256531
+texture = ExtResource( 1 )
+texture_scale = 0.11
+color = Color( 0.133333, 0.407843, 0.0745098, 1 )
+energy = 4.97
+shadow_enabled = true
+
+[node name="PortalLight2" type="PointLight2D" parent="portal1"]
+visible = false
+position = Vector2( 1212.06, 604.846 )
+texture = ExtResource( 5 )
+texture_scale = 0.45
+color = Color( 0.294118, 0.815686, 0.498039, 1 )
+energy = 1.83
+shadow_enabled = true
+
+[node name="ghost" type="Node" parent="."]
+script = ExtResource( 11 )
+
+[node name="Ghost" parent="ghost" instance=ExtResource( 10 )]
+position = Vector2( 744.087, 657.733 )
+z_index = 656
+rotate_sprites = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ghost"]
+anims/ghostAttack = SubResource( 2 )
+
+[node name="fps" parent="." instance=ExtResource( 12 )]

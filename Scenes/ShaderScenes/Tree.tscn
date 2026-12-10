@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/SpriteStacking.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/stackedsprites/TreeIso-6-Tree.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/isometric/trees/GraveyardIso-6-Tree.png" id="3"]
+[ext_resource type="Shader" path="res://Resources/scripts/Shaders/swaying.gdshader" id="4"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("4")
+shader_parameter/speed = 1.0
+shader_parameter/minStrength = 0.098
+shader_parameter/maxStrength = 0.01
+shader_parameter/strengthScale = 100.0
+shader_parameter/interval = 3.5
+shader_parameter/detail = 1.538
+shader_parameter/distortion = 0.168
+shader_parameter/heightOffset = 0.577
+shader_parameter/offset = 0.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TreeIso-6-Tree" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(2584.2, 939.728)
+scale = Vector2(10, 10)
+z_index = 939
+texture = ExtResource("2")
+vframes = 51
+script = ExtResource("1")
+show_sprites = false
+
+[node name="GraveyardIso-6-Tree" type="Sprite2D" parent="."]
+material = SubResource("1")
+position = Vector2(-2.28125, 6.43463)
+scale = Vector2(3, 3)
+texture = ExtResource("3")
+hframes = 4

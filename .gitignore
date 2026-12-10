@@ -1,0 +1,32 @@
+# Godot generated caches
+.godot/
+.import/
+*.translation
+
+# Local state
+saves/
+keybinds.ini
+
+# Generated / scratch
+graphify-out/
+Claude outputs/
+*~
+
+# Exports
+export_presets.cfg
+*.exe
+*.pck
+*.apk
+*.aab
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

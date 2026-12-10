@@ -1,0 +1,35 @@
+{
+	"events": [
+		{
+			"character": "character-1652474799.json",
+			"event_id": "dialogic_001",
+			"portrait": "",
+			"text": "So, buni42 as you can see the state of the battlefield is not in our advantage. We have no troops left to fight and the technologies that we produce on this planet is simply not enough."
+		},
+		{
+			"character": "character-1652474799.json",
+			"event_id": "dialogic_001",
+			"portrait": "",
+			"text": "I believe we deeply need your world conquering technologies to be able to defeat these monsters."
+		},
+		{
+			"character": "character-1652474799.json",
+			"event_id": "dialogic_001",
+			"portrait": "",
+			"text": "Well, good luck on the battlefield sir!"
+		},
+		{
+			"emit_signal": "TutorialTalk_done",
+			"event_id": "dialogic_040"
+		},
+		{
+			"event_id": "dialogic_022",
+			"transition_duration": 1
+		}
+	],
+	"metadata": {
+		"dialogic-version": "1.4.2 - Dev",
+		"file": "timeline-1652474908.json",
+		"name": "TutorialTalk"
+	}
+}

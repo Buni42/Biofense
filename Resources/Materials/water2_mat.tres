@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Texture2D" uid="uid://cyodtr42twirm" path="res://Assets/Particles/Water.jpg" id="water_tex"]
+[ext_resource type="Shader" path="res://Resources/scripts/Shaders/water/water.gdshader" id="2"]
+
+[sub_resource type="FastNoiseLite" id="1"]
+frequency = 0.0847
+
+[sub_resource type="NoiseTexture2D" id="2"]
+noise = SubResource("1")
+seamless = true
+
+[resource]
+shader = ExtResource("2")
+shader_parameter/Sprite = ExtResource("water_tex")
+shader_parameter/Noise = SubResource("2")
+shader_parameter/Resolution = Vector2(1920, 1080)

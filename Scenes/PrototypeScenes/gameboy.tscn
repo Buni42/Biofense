@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Resources/scripts/TowerScripts/gameboy.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Bombs/gameboy2.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Bombs/gameboy.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/stackedsprites/castle_sliced.png" id="4"]
+
+[node name="gameboy" type="Node2D"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(1009.86, 455.485)
+
+[node name="slices" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(4.48987, 0)
+scale = Vector2(10, 10)
+texture = ExtResource("3")
+vframes = 20
+script = ExtResource("1")
+show_sprites = true
+rotate_sprites = true
+
+[node name="slices2" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-459.025, 62.8578)
+scale = Vector2(10, 10)
+z_index = 62
+texture = ExtResource("2")
+vframes = 40
+script = ExtResource("1")
+show_sprites = true
+rotate_sprites = true
+
+[node name="slices3" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-76.3274, 267.146)
+scale = Vector2(10, 10)
+z_index = 267
+texture = ExtResource("4")
+vframes = 21
+script = ExtResource("1")
+show_sprites = true
+rotate_sprites = true

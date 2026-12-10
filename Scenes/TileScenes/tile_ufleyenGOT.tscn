@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Enverinonment/stackedsprites/Garden.png" id="1"]
+[ext_resource type="Script" path="res://Resources/scripts/TileScripts/tile_ufleyenGOT.gd" id="2"]
+
+[node name="tile" type="Sprite2D"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(608.417, 539.513)
+texture = ExtResource("1")
+vframes = 102
+script = ExtResource("2")
+show_sprites = true
+rotate_sprites = true
