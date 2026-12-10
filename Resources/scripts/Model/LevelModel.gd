@@ -18,6 +18,7 @@ var main_tower_health: int = GameConfig.MAIN_TOWER_HEALTH
 var wave := 0
 var enemies_alive := 0
 var _attackers: Array[EnemyModel] = []
+var _occupied_cells := {} # Vector2i -> true, the cells with a tower on them
 var _rng := RandomNumberGenerator.new()
 
 func _init(p_level_name: String, rng_seed: int = -1) -> void:
@@ -50,6 +51,15 @@ func buy_tower(tower_type: String) -> bool:
 func add_blood(amount: float) -> void:
 	blood += amount
 	blood_changed.emit(blood)
+
+# --- tower cells ---
+
+func is_cell_occupied(cell: Vector2i) -> bool:
+	return _occupied_cells.has(cell)
+
+## A tower stands on this cell now.
+func occupy_cell(cell: Vector2i) -> void:
+	_occupied_cells[cell] = true
 
 # --- waves and enemies ---
 

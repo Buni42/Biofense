@@ -42,7 +42,7 @@ mouse_cursor/custom_image="res://Assets/UI/cursor_placeholder.png"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/vox_stack/plugin.cfg")
+enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/vox_stack/plugin.cfg")
 
 [global]
 

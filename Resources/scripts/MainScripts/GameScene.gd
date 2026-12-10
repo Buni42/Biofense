@@ -6,8 +6,6 @@ extends Node2D
 ## the player chose "main menu" on the pause screen or the death screen
 signal main_menu_requested
 
-const BUILT_TILE_SOURCE := 16 # wall tile placed under a built tower (marks the cell as taken)
-
 @export var GameSaveClass: Script
 
 @onready var hud = $UI
@@ -17,6 +15,7 @@ var level_model: LevelModel
 var build := BuildModel.new()
 var inventory: InventoryModel
 var level: Node2D
+var grid: BuildGrid # null when the level has no tile map to build on
 var main_tower: Node2D
 var menu_input := MenuInput.new()
 var pause_screen: PauseScreen
@@ -26,6 +25,9 @@ func _ready():
 	level = load("res://Scenes/Levels/" + GameData.session.level_name + ".tscn").instantiate()
 	$levelContainer.add_child(level)
 	main_tower = _find_main_tower()
+	grid = BuildGrid.for_level(level)
+	if grid == null:
+		push_warning(GameData.session.level_name + " has no tile map to build on, towers cannot be built here")
 
 	# model -> visualization
 	hud.bind(level_model)
@@ -111,7 +113,7 @@ func _spawn_enemy(enemy_type: String, spawnpoint: Node) -> void:
 ## Tower building
 ##
 func _on_build_requested(tower_type: String):
-	if not level_model.is_playing():
+	if not level_model.is_playing() or grid == null:
 		return
 	_cancel_build()
 	build.start(tower_type)
@@ -124,11 +126,10 @@ func _on_rotate_requested():
 		hud.update_tower_preview(build.position, build.cell_free, build.facing)
 
 func _update_build_target(mouse_position: Vector2):
-	var wall = level.get_node("wall")
-	var cell = wall.local_to_map(wall.to_local(mouse_position))
-	# towers stand on the center of the tile under the cursor
-	var tile_position = wall.to_global(wall.map_to_local(cell))
-	build.set_target(cell, tile_position, wall.get_cell_source_id(0, cell) == -1)
+	var cell := grid.cell_at(mouse_position)
+	# towers stand on the center of the tile under the cursor, one tower per cell
+	var cell_free := grid.is_buildable(cell) and not level_model.is_cell_occupied(cell)
+	build.set_target(cell, grid.center_of(cell), cell_free)
 	hud.update_tower_preview(build.position, build.cell_free, build.facing)
 
 func _on_build_confirmed():
@@ -148,14 +149,23 @@ func _cancel_build():
 func _place_tower(tower_type: String, cell: Vector2i, tower_position: Vector2, facing: int) -> void:
 	var tower_scene = load("res://Scenes/TowerScenes/" + tower_type + ".tscn").instantiate()
 	var tower = tower_scene.get_child(0)
-	tower.position = tower_position
 	tower.setup(TowerModel.new(tower_type, facing))
 	tower.fire.connect(spawn_bullets)
 	if tower.has_signal("zapped"):
 		tower.zapped.connect($AudioStreamPlayer.play)
-	level.get_node("Towers/Node2D").add_child(tower_scene)
+	_tower_parent().add_child(tower_scene)
+	tower.global_position = tower_position
 	_sort_against_main_tower(tower)
-	level.get_node("wall").set_cell(0, cell, BUILT_TILE_SOURCE, Vector2i(0, 0))
+	level_model.occupy_cell(cell)
+	grid.mark_taken(cell)
+
+## Where built towers go: the level's tower group, or the level itself when it has none.
+func _tower_parent() -> Node:
+	for path in ["Towers/Node2D", "Towers"]:
+		var node := level.get_node_or_null(path)
+		if node != null:
+			return node
+	return level
 
 ## Draw order of a new tower next to the tall main tower (main tower model z_index = 1):
 ## towers in front of it are drawn over it, towers behind it are hidden by it.

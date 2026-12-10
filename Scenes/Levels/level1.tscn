@@ -70,10 +70,6 @@ scale = Vector2(2, 2)
 [node name="Model" parent="Towers/maintower" index="0"]
 use_prerendered = true
 
-[node name="Eye" parent="Towers/maintower" index="1"]
-stack = null
-stack_rotation = 178.18066333611227
-
 [node name="shockwave" parent="Towers/maintower/CanvasLayer" index="0"]
 anchors_preset = 15
 offset_left = 0.0
