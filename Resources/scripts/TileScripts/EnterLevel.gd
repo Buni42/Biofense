@@ -1,13 +1,13 @@
 extends Area2D
+## SENSOR on the level select: reports that something drove onto this level's entrance.
+## LevelSelect decides what that means.
+
+signal entered(level_name: String)
 
 @export var level_name := "level"
 
+func _ready() -> void:
+	add_to_group("level_entrances")
 
 func _on_EnterLevel_body_entered(_body: Node) -> void:
-	GameData.level_name = level_name
-	
-	get_parent().queue_free()
-	var game_scene = load("res://Scenes/MainScenes/GameScene.tscn").instantiate()
-	GameData.sceneswitcher.call_deferred("add_child", game_scene)
-	
-	var _level_nr = level_name.right(5)
+	entered.emit(level_name)

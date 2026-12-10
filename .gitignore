@@ -30,3 +30,9 @@ export_presets.cfg
 Thumbs.db
 .vscode/
 .idea/
+
+# Not part of the repo (kept locally)
+/icon.png
+/icon.png.import
+/MENU SYSTEM.png
+/MENU SYSTEM.png.import

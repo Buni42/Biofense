@@ -3,6 +3,19 @@ extends RefCounted
 ## MODEL: static game data (tower, enemy, level and wave tables).
 ## Read-only: nothing writes to these values at runtime. Runtime state lives in LevelModel.
 
+## where progress, settings and key bindings are stored
+const SAVE_DIR := "user://saves/"
+const SAVE_PATH := "user://saves/save_01.tres"
+const OPTIONS_SAVE_PATH := "user://saves/options_save.tres"
+const KEYBINDS_PATH := "res://Resources/Config/keybinds.ini"
+
+## main menu music: file name (Assets/Audio/Music/MenuMusic/<name>.mp3) -> title shown in the menu
+const MENU_MUSIC := {
+	"music0": "A Thousend Exotic Places",
+	"music1": "Rising Tension",
+	"music2": "Someday I Will",
+}
+
 const STARTING_BLOOD := 100.0
 const MAIN_TOWER_HEALTH := 1000
 const SECONDS_BETWEEN_WAVES := 1.0

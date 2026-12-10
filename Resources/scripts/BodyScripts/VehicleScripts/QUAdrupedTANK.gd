@@ -1,19 +1,20 @@
 extends CharacterBody2D
-## Level-select vehicle: drives with the up/down/left/right actions (WASD, rebindable in Options). The sprite-stacked Tank only shows the heading.
+## VISUALIZATION + body of the level-select vehicle: moves with the velocity of its VehicleModel and shows its heading
+## on the sprite-stacked Tank. Where it wants to go comes from VehicleInput, how it accelerates and turns from the model.
 
-const SPEED = 200
-const ACCELERATION = 5
-const TURN_SPEED = 10.0 # how fast the tank turns toward the driving direction
-const SPRITE_FORWARD_OFFSET = deg_to_rad(90) # the model faces down in the texture
+var model: VehicleModel
+var _shown_heading := NAN
 
-var heading := 0.0
+func setup(p_model: VehicleModel) -> void:
+	model = p_model
 
 func _physics_process(delta):
-	var input = Vector2.ZERO
-	input.x = Input.get_action_strength("right") - Input.get_action_strength("left")
-	input.y = Input.get_action_strength("down") - Input.get_action_strength("up")
-	velocity = lerp(velocity, input * SPEED, ACCELERATION * delta)
+	if model == null:
+		return
+	model.velocity = velocity # collisions may have changed it since last frame
+	model.tick(delta)
+	velocity = model.velocity
 	move_and_slide()
-	if input != Vector2.ZERO:
-		heading = lerp_angle(heading, input.angle() - SPRITE_FORWARD_OFFSET, clampf(TURN_SPEED * delta, 0.0, 1.0))
-		$Tank.stack_rotation = heading
+	if model.heading != _shown_heading:
+		_shown_heading = model.heading
+		$Tank.stack_rotation = model.heading

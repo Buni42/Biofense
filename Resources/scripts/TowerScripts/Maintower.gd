@@ -4,9 +4,16 @@ extends StaticBody2D
 
 signal enemy_entered(enemy: Enemy)
 signal enemy_exited(enemy: Enemy)
+## the destruction animation is over and the death screen is showing
+signal destruction_finished
+
+@onready var death_screen: DeathScreen = $CanvasLayer/deathscreen
 
 func play_destroyed() -> void:
 	$CanvasLayer/shockwave/AnimationPlayer.play("explosion")
+
+func _on_shockwave_animation_finished(_anim_name: StringName) -> void:
+	destruction_finished.emit()
 
 func _process(_delta: float) -> void:
 	$CanvasLayer/shockwave.material.set_shader_parameter("global_position", get_global_position())

@@ -3,14 +3,13 @@
 [ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_48p.tres" id="1"]
 [ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_128p.tres" id="2"]
 [ext_resource type="Texture2D" path="res://Assets/UI/TowerButten.png" id="3"]
-[ext_resource type="Script" path="res://Resources/scripts/UIScripts/Options.gd" id="4"]
+[ext_resource type="Script" path="res://Resources/scripts/MainScripts/OptionsScreen.gd" id="4"]
+[ext_resource type="Script" path="res://Resources/scripts/UIScripts/OptionsView.gd" id="20"]
 [ext_resource type="Texture2D" path="res://Assets/UI/checke_box_cheked.png" id="5"]
-[ext_resource type="Script" path="res://Resources/scripts/MainScripts/options_save.gd" id="6"]
 [ext_resource type="Shader" path="res://Resources/scripts/Shaders/BGblur.gdshader" id="7"]
 [ext_resource type="Texture2D" path="res://Assets/UI/UIBGblur.png" id="8"]
 [ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_24p.tres" id="9"]
 [ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_32p.tres" id="10"]
-[ext_resource type="PackedScene" path="res://Scenes/UIScenes/DebugInterface.tscn" id="11"]
 [ext_resource type="Texture2D" path="res://Assets/UI/UI-Pack-0.0.1/container0.png" id="12"]
 [ext_resource type="Texture2D" path="res://Assets/UI/UI-Pack-0.0.1/button0.png" id="14"]
 
@@ -27,8 +26,6 @@ process_mode = 3
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("4")
-GameSaveClass = ExtResource("6")
-debugInterface = ExtResource("11")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 material = SubResource("1")
@@ -82,6 +79,7 @@ theme_override_colors/font_color_bg = Color(1, 1, 1, 1)
 theme_override_colors/font_color_fg = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10")
 theme_override_styles/panel = SubResource("2")
+script = ExtResource("20")
 
 [node name="video" type="HBoxContainer" parent="TabContainer"]
 anchor_right = 1.0
@@ -329,10 +327,3 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[connection signal="pressed" from="TabContainer/video/VBoxContainer/HBoxContainer/fullscreen" to="." method="_on_fullscreen_pressed"]
-[connection signal="pressed" from="TabContainer/video/VBoxContainer/HBoxContainer2/vsync" to="." method="_on_vsync_pressed"]
-[connection signal="pressed" from="TabContainer/video/VBoxContainer/HBoxContainer3/showfps" to="." method="_on_showfps_pressed"]
-[connection signal="pressed" from="TabContainer/video/VBoxContainer2/HBoxContainer7/showfps" to="." method="_on_showfps_pressed"]
-[connection signal="pressed" from="TabContainer/video/VBoxContainer2/HBoxContainer8/showfps" to="." method="_on_showfps_pressed"]
-[connection signal="pressed" from="TabContainer/video/VBoxContainer2/HBoxContainer9/showfps" to="." method="_on_showfps_pressed"]
-[connection signal="pressed" from="TabContainer/controls/Control2/SaveButton" to="." method="save"]

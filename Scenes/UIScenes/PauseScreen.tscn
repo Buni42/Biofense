@@ -157,10 +157,7 @@ __meta__ = {
 
 [connection signal="mouse_entered" from="HBoxContainer/continue" to="." method="_mouse_entered_button"]
 [connection signal="mouse_exited" from="HBoxContainer/continue" to="." method="_mouse_exited_button"]
-[connection signal="pressed" from="HBoxContainer/continue" to="." method="_on_continue_pressed"]
 [connection signal="mouse_entered" from="HBoxContainer/options" to="." method="_mouse_entered_button"]
 [connection signal="mouse_exited" from="HBoxContainer/options" to="." method="_mouse_exited_button"]
-[connection signal="pressed" from="HBoxContainer/options" to="." method="_on_options_pressed"]
 [connection signal="mouse_entered" from="HBoxContainer/exit" to="." method="_mouse_entered_button"]
 [connection signal="mouse_exited" from="HBoxContainer/exit" to="." method="_mouse_exited_button"]
-[connection signal="pressed" from="HBoxContainer/exit" to="." method="_on_exit_pressed"]

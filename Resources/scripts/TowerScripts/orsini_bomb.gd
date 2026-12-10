@@ -1,17 +1,20 @@
 extends CharacterBody2D
+## VISUALIZATION + body of the Orsini bomb prototype: moves with the velocity of its BombModel.
+## The click that sets the target comes from an ActionInput; this scene's root wires it to the model.
 
 @export var speed: int = 200
 
-var target = Vector2()
+var model := BombModel.new()
 
-func _input(event):
-	if event.is_action_pressed("click"):
-		target = get_global_mouse_position()
+func _ready() -> void:
+	model.speed = speed
+	var input := ActionInput.new()
+	input.action = "click"
+	add_child(input)
+	input.triggered.connect(model.set_target)
 
-func _physics_process(delta):
-	velocity = position.direction_to(target) * speed
-	# look_at(target)
-	if position.distance_to(target) > 5:
-		set_velocity(velocity)
-		move_and_slide()
-		velocity = velocity
+func _physics_process(_delta):
+	if model.has_arrived(position):
+		return
+	velocity = model.velocity_from(position)
+	move_and_slide()

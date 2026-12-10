@@ -94,7 +94,7 @@ speed_scale = 1.0
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_Area2D_body_exited"]
-[connection signal="animation_finished" from="CanvasLayer/shockwave/AnimationPlayer" to="CanvasLayer/deathscreen" method="_on_AnimationPlayer_animation_finished"]
+[connection signal="animation_finished" from="CanvasLayer/shockwave/AnimationPlayer" to="." method="_on_shockwave_animation_finished"]
 
 [editable path="CanvasLayer/shockwave"]
 [editable path="Explosion"]

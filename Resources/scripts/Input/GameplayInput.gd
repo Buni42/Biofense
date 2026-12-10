@@ -15,6 +15,10 @@ func _ready() -> void:
 		if owner == null or owner.is_ancestor_of(button):
 			button.pressed.connect(_on_build_button_pressed.bind(button))
 
+## Where the pointer is in the level (world position), for the build cursor.
+func pointer_world_position() -> Vector2:
+	return Pointer.world_position(self)
+
 func _on_build_button_pressed(button: Node) -> void:
 	build_requested.emit(button.selected_tower)
 

@@ -1,4 +1,7 @@
+class_name MainMenu
 extends Control
+## VISUALIZATION: the main menu. Plays the music and the hover sound, shows the buttons and the "new game" button
+## when the SessionModel says so. Button presses are read by MenuInput.
 
 @export var button_hover_audio: AudioStream
 
@@ -12,34 +15,17 @@ extends Control
 @onready var credits = $VBoxContainer/credits
 
 func _ready():
-	get_tree().paused = false
 	get_random_music()
 	$AnimationPlayer.play("Sun")
 	$AnimationPlayer2.play("UIScenesGasPlanet")
-	var path = "res://Assets/Audio/Music/MenuMusic/"
-#	dir_contents(path)
 
+## Shows the "new game" button while the session says a new game can be started.
+func bind(session: SessionModel) -> void:
+	session.new_game_changed.connect(_show_new_game)
+	_show_new_game(session.new_game)
 
-func _process(delta: float) -> void:
-	if GameData.new_game:
-		get_node("VBoxContainer/newgame").show()
-	else:
-		get_node("VBoxContainer/newgame").hide()
-
-
-func dir_contents(path):
-	var dir = DirAccess.open(path)
-	if dir != null:
-		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		while file_name != "":
-			if dir.current_is_dir():
-				print("Found directory: " + file_name)
-			else:
-				print("Found file: " + file_name)
-			file_name = dir.get_next()
-	else:
-		push_error("An error occurred when trying to access res://Assets/Audio/Music/MenuMusic/")
+func _show_new_game(visible_now: bool) -> void:
+	newg.visible = visible_now
 
 func play_music(stream):
 	if not stream: return
@@ -59,12 +45,11 @@ func stop_audio():
 func get_random_music():
 	var rng = RandomNumberGenerator.new()
 	rng.randomize()
-	var random_index = rng.randi_range(0,2)
-	print(random_index)
-	var stream_name = "music" + str(random_index)
+	var tracks: Array = GameConfig.MENU_MUSIC.keys()
+	var stream_name: String = tracks[rng.randi_range(0, tracks.size() - 1)]
 	var stream = load("res://Assets/Audio/Music/MenuMusic/"+stream_name+".mp3")
 	play_music(stream)
-	$VBoxContainer2/Label.text = "Playing: " + GameData.music_data[stream_name]
+	$VBoxContainer2/Label.text = "Playing: " + GameConfig.MENU_MUSIC[stream_name]
 
 
 func _on_AudioStreamPlayer2_finished() -> void:

@@ -50,13 +50,18 @@ func hide_tower_preview() -> void:
 
 # --- panels ---
 
+func inventory_view() -> InventoryView:
+	return get_node("HUD/Inventory")
+
 func toggle_inventory() -> void:
-	var inventory = get_node("HUD/Inventory")
+	var inventory := inventory_view()
 	inventory.visible = not inventory.visible
 	inventory_opened = inventory.visible
 
-func show_pause_screen() -> void:
-	get_node("HUD").add_child(load("res://Scenes/UIScenes/PauseScreen.tscn").instantiate())
+func show_pause_screen() -> PauseScreen:
+	var screen: PauseScreen = load("res://Scenes/UIScenes/PauseScreen.tscn").instantiate()
+	get_node("HUD").add_child(screen)
+	return screen
 
 # --- model updates ---
 

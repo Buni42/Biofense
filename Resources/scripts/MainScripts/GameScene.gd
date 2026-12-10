@@ -1,10 +1,11 @@
 extends Node2D
-## Composition root of a level. Creates the LevelModel, sends INPUT intents to the MODEL,
+## Composition root of a level. Creates the models (level, build, inventory), sends INPUT intents to the MODELS,
 ## connects MODEL signals to the VISUALIZATION, and spawns tower, enemy and bullet nodes.
 ## It is the only script that knows all three layers.
 
-const SAVE_DIR := "user://saves/"
-const SAVE_PATH := "user://saves/save_01.tres"
+## the player chose "main menu" on the pause screen or the death screen
+signal main_menu_requested
+
 const BUILT_TILE_SOURCE := 16 # wall tile placed under a built tower (marks the cell as taken)
 
 @export var GameSaveClass: Script
@@ -14,12 +15,15 @@ const BUILT_TILE_SOURCE := 16 # wall tile placed under a built tower (marks the 
 
 var level_model: LevelModel
 var build := BuildModel.new()
+var inventory: InventoryModel
 var level: Node2D
 var main_tower: Node2D
+var menu_input := MenuInput.new()
+var pause_screen: PauseScreen
 
 func _ready():
-	level_model = LevelModel.new(GameData.level_name)
-	level = load("res://Scenes/Levels/" + GameData.level_name + ".tscn").instantiate()
+	level_model = LevelModel.new(GameData.session.level_name)
+	level = load("res://Scenes/Levels/" + GameData.session.level_name + ".tscn").instantiate()
 	$levelContainer.add_child(level)
 	main_tower = _find_main_tower()
 
@@ -35,6 +39,23 @@ func _ready():
 	gameplay_input.inventory_toggled.connect(hud.toggle_inventory)
 	gameplay_input.pause_requested.connect(_on_pause_requested)
 
+	# inventory: input -> model -> visualization
+	var inventory_view: InventoryView = hud.inventory_view()
+	inventory = InventoryModel.new(inventory_view.initial_layout())
+	inventory_view.bind(inventory)
+	var inventory_input := InventoryInput.new()
+	add_child(inventory_input)
+	inventory_input.bind(inventory_view)
+	inventory_input.slot_clicked.connect(inventory.click_slot)
+	inventory_input.drop_held_requested.connect(inventory.drop_held)
+	inventory_input.pointer_moved.connect(inventory_view.move_held_to)
+
+	# pause screen and death screen buttons: input -> what happens next
+	add_child(menu_input)
+	menu_input.resume_requested.connect(_on_resume_requested)
+	menu_input.options_requested.connect(_on_options_requested)
+	menu_input.main_menu_requested.connect(main_menu_requested.emit)
+
 	# world sensors -> model
 	if main_tower:
 		main_tower.enemy_entered.connect(func(enemy): level_model.enemy_reached_main_tower(enemy.model))
@@ -48,13 +69,13 @@ func _physics_process(delta: float) -> void:
 
 func _process(_delta):
 	if build.active:
-		_update_build_target(get_global_mouse_position())
+		_update_build_target(gameplay_input.pointer_world_position())
 
 func _find_main_tower() -> Node2D:
 	for node in get_tree().get_nodes_in_group("maintower"):
 		if level.is_ancestor_of(node):
 			return node
-	push_warning(GameData.level_name + " has no main tower")
+	push_warning(GameData.session.level_name + " has no main tower")
 	return null
 
 ##
@@ -70,7 +91,7 @@ func start_next_wave():
 
 func spawn_wave(plan: Array):
 	if not level.has_node("Enemies"):
-		push_warning(GameData.level_name + " has no Enemies node with spawn points, no enemies will spawn")
+		push_warning(GameData.session.level_name + " has no Enemies node with spawn points, no enemies will spawn")
 		return
 	for entry in plan:
 		for spawnpoint in level.get_node("Enemies").get_children():
@@ -95,7 +116,7 @@ func _on_build_requested(tower_type: String):
 	_cancel_build()
 	build.start(tower_type)
 	hud.show_tower_preview(tower_type, build.facing)
-	_update_build_target(get_global_mouse_position())
+	_update_build_target(gameplay_input.pointer_world_position())
 
 func _on_rotate_requested():
 	if build.active:
@@ -166,14 +187,30 @@ func spawn_bullets(bullet_scene: PackedScene, target: Vector2, origin: Vector2, 
 func _on_main_tower_destroyed():
 	_cancel_build()
 	saveGame()
-	GameData.new_game = true
+	GameData.session.new_game = true
 	if main_tower:
+		main_tower.destruction_finished.connect(_on_destruction_finished, CONNECT_ONE_SHOT)
 		main_tower.play_destroyed()
+
+## The death screen is showing: freeze the level and let its button take the player back to the menu.
+func _on_destruction_finished():
+	get_tree().paused = true
+	menu_input.bind_death_screen(main_tower.death_screen)
 
 func _on_pause_requested():
 	saveGame()
 	get_tree().paused = true
-	hud.show_pause_screen()
+	pause_screen = hud.show_pause_screen()
+	menu_input.bind_pause_screen(pause_screen)
+
+func _on_resume_requested():
+	get_tree().paused = false
+	pause_screen.queue_free()
+
+## The options screen opens over the pause screen; the level stays paused when it closes.
+func _on_options_requested():
+	var options: OptionsScreen = load("res://Scenes/UIScenes/Options.tscn").instantiate()
+	pause_screen.add_child(options)
 
 ##
 ## Save and load (the model provides the data, this writes the file)
@@ -181,14 +218,14 @@ func _on_pause_requested():
 func saveGame():
 	var new_save = GameSaveClass.new()
 	level_model.write_save(new_save)
-	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
-	ResourceSaver.save(new_save, SAVE_PATH)
+	DirAccess.make_dir_recursive_absolute(GameConfig.SAVE_DIR)
+	ResourceSaver.save(new_save, GameConfig.SAVE_PATH)
 	print("game saved")
 
 func loadGame():
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(GameConfig.SAVE_PATH):
 		return false
-	var game_save = load(SAVE_PATH)
+	var game_save = load(GameConfig.SAVE_PATH)
 	if game_save == null or game_save.get("blood_currency") == null or game_save.get("mainTower_health") == null:
 		return false
 	level_model.read_save(game_save)

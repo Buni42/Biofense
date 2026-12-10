@@ -1,7 +1,14 @@
+class_name PauseScreen
 extends Control
+## VISUALIZATION: the pause screen. Plays the hover sound and exposes its buttons.
+## Button presses are read by MenuInput; GameScene decides what they do.
 
 @onready var audio_player := $AudioStreamPlayer
 @export var button_hover_audio: AudioStream
+
+@onready var continue_button: BaseButton = $HBoxContainer/continue
+@onready var options_button: BaseButton = $HBoxContainer/options
+@onready var exit_button: BaseButton = $HBoxContainer/exit
 
 func play_audio(stream):
 	if not stream: return
@@ -16,18 +23,3 @@ func _mouse_entered_button() -> void:
 
 func _mouse_exited_button() -> void:
 	stop_audio()
-
-
-func _on_exit_pressed() -> void:
-	get_tree().paused = false
-# warning-ignore:return_value_discarded
-	get_tree().change_scene_to_file("res://Scenes/MainScenes/SceneSwitcher.tscn")
-
-func _on_continue_pressed() -> void:
-	get_tree().paused = false
-	self.queue_free()
-
-
-func _on_options_pressed() -> void:
-	var options = load("res://Scenes/UIScenes/Options.tscn").instantiate()
-	add_child(options)

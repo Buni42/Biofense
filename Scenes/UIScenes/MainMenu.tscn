@@ -8,7 +8,6 @@
 [ext_resource type="FontFile" path="res://Resources/Fonts/PixelSquareFont_32p.tres" id="6"]
 [ext_resource type="Texture2D" path="res://Assets/UI/Biofense.png" id="7"]
 [ext_resource type="Texture2D" path="res://Assets/UI/1261528726.png" id="8"]
-[ext_resource type="Texture2D" path="res://MENU SYSTEM.png" id="9"]
 [ext_resource type="Animation" path="res://Resources/Animations/UIScenesSun.tres" id="10"]
 [ext_resource type="Animation" path="res://Resources/Animations/UIScenesGasPlanet.tres" id="11"]
 [ext_resource type="AudioStream" path="res://Assets/Audio/sfx/UI_hover.mp3" id="12"]
@@ -238,12 +237,6 @@ align = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
-
-[node name="MENU SYSTEM" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(2420.06, 1081.35)
-scale = Vector2(1.83488, 2.51416)
-texture = ExtResource("9")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 volume_db = -2.0

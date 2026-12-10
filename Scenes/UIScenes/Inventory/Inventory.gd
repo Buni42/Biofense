@@ -1,64 +1,63 @@
+class_name InventoryView
 extends Control
+## VISUALIZATION: the inventory panel. Shows InventoryModel through its signals: an item node in every
+## slot and the held item following the pointer. It never changes the model; clicks are read by InventoryInput.
 
-const SlotClass = preload("res://Resources/scripts/UIScripts/Inventory/Slot.gd")
-@onready var inventory_slots_towers = $TextureRect/inventory_slots_towers
-@onready var inventory_slots_bombs = $TextureRect/inventory_slots_bombs
-var holding_item = null
+@onready var _groups := {
+	"towers": $TextureRect/inventory_slots_towers,
+	"bombs": $TextureRect/inventory_slots_bombs,
+}
 
+var _item_scenes := {} # item name -> scene, collected from the items the slots start with
+var _held: Node2D = null
+var _pointer := Vector2.ZERO
 
-func _ready() -> void:
-	for slot in inventory_slots_towers.get_children():
-		slot.connect("gui_input", Callable(self, "tower_slot_gui_input").bind(slot))
-	for slot in inventory_slots_bombs.get_children():
-		slot.connect("gui_input", Callable(self, "bomb_slot_gui_input").bind(slot))
+## group name -> its InventorySlot nodes (InventoryInput listens to their clicks)
+func slot_groups() -> Dictionary:
+	var groups := {}
+	for group in _groups.keys():
+		groups[group] = _groups[group].get_children()
+	return groups
 
+## The items the slots start with, as the editor set them: {group: [item name or "", ...]}.
+## The composition root gives this to InventoryModel.
+func initial_layout() -> Dictionary:
+	var layout := {}
+	for group in _groups.keys():
+		layout[group] = []
+		for slot: InventorySlot in _groups[group].get_children():
+			var item_name := slot.starting_item_name()
+			layout[group].append(item_name)
+			if item_name != "":
+				_item_scenes[item_name] = slot.Item
+	return layout
 
-func tower_slot_gui_input(event: InputEvent, slot: SlotClass):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
-			if holding_item != null:
-				if !slot.item: # Place holding item to slot
-					slot.putIntoSlot(holding_item)
-					holding_item = null
-				else: # Swap holding item with item in slot
-					var temp_item = slot.item
-					slot.pickFromSlot()
-					temp_item.global_position = event.global_position
-					slot.putIntoSlot(holding_item)
-					holding_item = temp_item
-			elif slot.item:
-				holding_item = slot.item
-				GameData.holding_tower_item = holding_item
-				slot.pickFromSlot()
-				holding_item.global_position = get_global_mouse_position()
-				print(slot.item.name)
+func bind(inventory: InventoryModel) -> void:
+	inventory.slot_changed.connect(_on_slot_changed)
+	inventory.held_changed.connect(_on_held_changed)
+	for group in _groups.keys():
+		for index in inventory.slots[group].size():
+			_on_slot_changed(group, index, inventory.item_in(group, index))
 
-func bomb_slot_gui_input(event: InputEvent, slot: SlotClass):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
-			if holding_item != null:
-				if !slot.item: # Place holding item to slot
-					slot.putIntoSlot(holding_item)
-					holding_item = null
-				else: # Swap holding item with item in slot
-					var temp_item = slot.item
-					slot.pickFromSlot()
-					temp_item.global_position = event.global_position
-					slot.putIntoSlot(holding_item)
-					holding_item = temp_item
-			elif slot.item:
-				holding_item = slot.item
-				GameData.holding_bomb_item = holding_item
-				slot.pickFromSlot()
-				holding_item.global_position = get_global_mouse_position()
-				print(slot.item.name)
+## The held item follows the pointer.
+func move_held_to(pointer_position: Vector2) -> void:
+	_pointer = pointer_position
+	if _held != null:
+		_held.global_position = _pointer
 
+func _on_slot_changed(group: String, index: int, item_name: String) -> void:
+	var slot: InventorySlot = _groups[group].get_child(index)
+	slot.show_item(_new_item(item_name))
 
-func _input(event):
-	if holding_item:
-		holding_item.global_position = get_global_mouse_position()
-	if holding_item:
-		if event.is_action_pressed("build_cancel"):
-			holding_item.queue_free()
-			holding_item = null
-			
+func _on_held_changed(item_name: String) -> void:
+	if _held != null:
+		_held.queue_free()
+	_held = _new_item(item_name)
+	if _held != null:
+		add_child(_held)
+		_held.global_position = _pointer
+
+func _new_item(item_name: String) -> Node2D:
+	if item_name == "" or not _item_scenes.has(item_name):
+		return null
+	return _item_scenes[item_name].instantiate()
